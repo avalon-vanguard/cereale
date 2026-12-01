@@ -85,15 +85,15 @@
     "@babel/standalone": "^8.0.4",
     "@eslint/js": "^10.0.1",
     "@swc/core": "^1.15.47",
-    "@types/node": "^25.6.0",
-    "@vitest/coverage-v8": "^4.1.4",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.0",
     "eslint": "^10.2.1",
     "globals": "^17.5.0",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.58.2",
-    "vitest": "^4.1.4"
+    "vitest": "^5.0.0"
   },
   "publishConfig": {
     "access": "public"
