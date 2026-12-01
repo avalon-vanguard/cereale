@@ -23,10 +23,8 @@ pre-push:
         blocking=0
         grep -Eqs '^\s*uses:.*quality\.yml@' .gitea/workflows/*.yml .github/workflows/*.yml && blocking=1
         grep -Eqs '^\s+osv-blocking:\s*false' .gitea/workflows/*.yml .github/workflows/*.yml && blocking=0
-        # A repo osv-scanner.toml is loaded by the tool and replaces the shared list, as in CI.
-        if [ -e osv-scanner.toml ]; then set --; else set -- --config .gitea/osv-org.toml; fi
         rc=0
-        timeout 120 osv-scanner scan source -r --allow-no-lockfiles $@ . || rc=$?
+        timeout 120 osv-scanner scan source -r --allow-no-lockfiles . || rc=$?
         if [ $rc = 0 ]; then exit 0; fi
         if [ $rc = 1 ] && [ $blocking = 1 ]; then exit 1; fi
         echo lefthook: osv-scanner exited $rc, warning only - CI is the gate

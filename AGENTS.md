@@ -137,7 +137,8 @@ warns. Skip the hooks once with `LEFTHOOK=0 git push`; CI still blocks.
 `AGENTS.md`, `.editorconfig` and `.gitattributes` (above the `# --- local (not synced) ---`
 line), `.gitea/pull_request_template.md`, `.gitea/workflows/rules.yml`,
 `.gitea/workflows/junie-review.yml`, `.gitea/workflows/claude-issues.yml`, `lefthook.yml`,
-`.gitea/osv-org.toml`, `.agents/` (per-stack rules) and `ruff.toml` (Python repos) come from
+`.agents/` (per-stack rules), `pnpm-workspace.yaml` (Node repos, above the same marker: the
+security pins in `overrides:`) and `ruff.toml` (Python repos) come from
 `avalon-vanguard/ci`. Change them there, never in this repo. Repo-specific hooks go in
 `lefthook-local.yml`, which is committed here, contrary to lefthook's usual gitignore convention.
 
