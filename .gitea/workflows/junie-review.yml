@@ -10,5 +10,6 @@ jobs:
     uses: avalon-vanguard/ci/.gitea/workflows/junie-review.yml@v2
     secrets:
       JUNIE_DOPBASE_TOKEN: ${{ secrets.JUNIE_DOPBASE_TOKEN }}
+      JUNIE_GITEA_TOKEN: ${{ secrets.JUNIE_GITEA_TOKEN }}
       CLAUDE_DOPBASE_TOKEN: ${{ secrets.CLAUDE_DOPBASE_TOKEN }}
       CLAUDE_GITEA_TOKEN: ${{ secrets.CLAUDE_GITEA_TOKEN }}
