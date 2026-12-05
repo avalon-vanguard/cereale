@@ -80,7 +80,7 @@ for (const name of (await readdir(docs)).filter((f) => f.endsWith('.js'))) {
 // page demonstrates a library that no longer exists.
 const bundle = await readFile(path.join(docs, 'cereale.js'), 'utf8').catch(() => null);
 if (bundle === null) {
-  failures.push('docs/cereale.js is missing — run `npm run build:docs`');
+  failures.push('docs/cereale.js is missing — run `pnpm run build:docs`');
 } else {
   // Spot-check that the exports the page relies on actually made it into the bundle.
   for (const name of ['toInstanceSync', 'toPlainSync', 'flattenErrors', 'JsonMappingError', 'IsString']) {
@@ -89,7 +89,7 @@ if (bundle === null) {
 }
 
 const babel = path.join(docs, 'vendor/babel.min.js');
-await readFile(babel).catch(() => failures.push('docs/vendor/babel.min.js is missing — run `npm run build:docs`'));
+await readFile(babel).catch(() => failures.push('docs/vendor/babel.min.js is missing — run `pnpm run build:docs`'));
 
 if (failures.length > 0) {
   console.error('docs check failed:\n' + failures.map((f) => `  - ${f}`).join('\n'));

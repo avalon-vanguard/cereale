@@ -8,7 +8,7 @@
  * supply it — an error inside a dependency, in code the consumer may never call, that they
  * cannot fix from the outside. The library's own test suite hid it by enabling both.
  *
- * Run after `npm run build`, since it checks what is actually published.
+ * Run after `pnpm run build`, since it checks what is actually published.
  */
 import ts from 'typescript';
 import { mkdtemp, rm, writeFile, access } from 'node:fs/promises';
@@ -22,7 +22,7 @@ const types = path.join(root, 'dist/esm/index.d.ts');
 try {
   await access(types);
 } catch {
-  console.error('dist/esm/index.d.ts is missing — run `npm run build` first.');
+  console.error('dist/esm/index.d.ts is missing — run `pnpm run build` first.');
   process.exit(1);
 }
 

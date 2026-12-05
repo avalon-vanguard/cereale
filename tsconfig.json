@@ -31,7 +31,7 @@
     // gives ClassFieldDecoratorContext<This, Value> and therefore compile-time checking of
     // rules against field types. The two decorator systems cannot coexist in one program.
   },
-  // NOTE: test files are deliberately included here so that `npm run type-check`
+  // NOTE: test files are deliberately included here so that `pnpm run type-check`
   // covers them. The two build configs exclude them (and the demo) from `dist`.
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

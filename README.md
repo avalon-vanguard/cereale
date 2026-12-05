@@ -35,7 +35,7 @@ user.greet();                            // your methods are still there
 interactive playground that runs this library in your browser, the full decorator reference,
 and the toolchain matrix. The page has no third-party dependencies — no CDN, no analytics, no webfonts; the only thing it
 fetches is its own vendored compiler, and only when you first press Run. It deploys from
-`docs/` on `main` through Actions once CI is green, and `npm run build:docs` rebuilds its
+`docs/` on `main` through Actions once CI is green, and `pnpm run build:docs` rebuilds its
 assets to open locally.
 
 ## Where it fits

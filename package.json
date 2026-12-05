@@ -42,19 +42,20 @@
     "build:docs": "node scripts/build-docs.mjs",
     "demo": "node --no-warnings=ExperimentalWarning --loader ts-node/esm src/example.ts",
     "type-check": "tsc --noEmit",
-    "typecheck": "npm run type-check",
+    "typecheck": "pnpm run type-check",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "verify": "npm run type-check && npm run lint && npm run test && npm run build && npm run check:types && npm run check:docs",
-    "prepublishOnly": "npm run verify",
-    "check": "node scripts/check-entry-points.mjs && npm run demo && npm run check:types && npm run check:docs && npm run check:docs-sync",
+    "verify": "pnpm run type-check && pnpm run lint && pnpm run test && pnpm run build && pnpm run check:types && pnpm run check:docs",
+    "prepublishOnly": "pnpm run verify",
+    "check": "node scripts/check-entry-points.mjs && pnpm run demo && pnpm run check:types && pnpm run check:docs && pnpm run check:docs-sync",
     "check:docs": "node scripts/check-docs.mjs",
     "check:types": "node scripts/check-types.mjs",
-    "check:docs-sync": "npm run build:docs && node scripts/check-docs-sync.mjs"
+    "check:docs-sync": "pnpm run build:docs && node scripts/check-docs-sync.mjs"
   },
+  "packageManager": "pnpm@12.22.0",
   "engines": {
     "node": ">=22.0.0"
   },

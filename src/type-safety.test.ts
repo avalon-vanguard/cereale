@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
  * These run the real `tsc`, so they are slower than the rest of the suite — but a guarantee
  * nobody checks is a guarantee that quietly stops holding.
  */
-const TSC = resolve('node_modules/.bin/tsc');
+const TSC = resolve('node_modules/typescript/bin/tsc');
 const SRC = resolve('src/index.js').replace(/\.js$/, '');
 
 function typeCheck(body: string): { ok: boolean; output: string } {

@@ -52,7 +52,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 26.x
-          cache: 'npm'
           registry-url: 'https://registry.npmjs.org'
 
       # Node 22 bundles npm 10.x, which has no OIDC support at all — it would skip
@@ -70,8 +69,12 @@ jobs:
             exit 1
           fi
 
+      # pnpm's version comes from packageManager, the single source. npm stays: it does the publish.
+      - name: Install pnpm
+        run: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")"
+
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       # The tag and the manifest disagreeing is the classic way to publish 0.3.0 as 0.2.0.
       - name: Tag and package.json version must agree
@@ -102,7 +105,7 @@ jobs:
       # The same gate that guards every push: type-check, lint, 259 tests, build, and the
       # checks that the published types stand alone and the landing page has no CDN deps.
       - name: Verify
-        run: npm run verify
+        run: pnpm run verify
 
       - name: Show exactly what would ship
         # `npm publish --dry-run` performs the OIDC token exchange before it short-circuits

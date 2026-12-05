@@ -1,7 +1,7 @@
 /**
  * Fails if a published entry point does not load from dist/: `.` and `./vite`, each as ESM
- * and as CommonJS, and the flat `./min` bundle. Run after `npm run build` (first step of
- * `npm run check`). Moved here from inline `node -e` lines in the CI workflow.
+ * and as CommonJS, and the flat `./min` bundle. Run after `pnpm run build` (first step of
+ * `pnpm run check`). Moved here from inline `node -e` lines in the CI workflow.
  */
 import { createRequire } from 'node:module';
 

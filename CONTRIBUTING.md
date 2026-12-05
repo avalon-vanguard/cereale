@@ -14,13 +14,13 @@ To get started with development, follow these steps:
 
 2.  **Install dependencies:**
     ```bash
-    npm install
+    pnpm install
     ```
 
 3.  **Run the demo:**
     You can run the example script to see the library in action:
     ```bash
-    npm run demo
+    pnpm run demo
     ```
 
 ## Project Structure
@@ -46,7 +46,7 @@ To get started with development, follow these steps:
 1.  Create a new branch for your feature or bug fix: `git checkout -b feat/your-feature-name` or `fix/your-bug-fix`.
 2.  Make your changes and ensure the code compiles.
 3.  Add or update documentation as needed.
-4.  Run the tests to verify your changes: `npm test`.
+4.  Run the tests to verify your changes: `pnpm test`.
 5.  Commit your changes with a descriptive message.
 6.  Push your branch to your fork on GitHub and open a Pull Request there. The GitHub repository is a read-only mirror: a Pull Request cannot be merged on GitHub itself. Maintainers apply accepted changes upstream, and they come back through the mirror. People with access to the project's Gitea repository open the Pull Request there instead.
 

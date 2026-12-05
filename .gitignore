@@ -1,5 +1,5 @@
 # Node modules and dependency files
-# NOTE: package-lock.json is intentionally committed — CI installs with `npm ci`,
+# NOTE: pnpm-lock.yaml is intentionally committed — CI installs with `pnpm install --frozen-lockfile`,
 # which requires a lockfile to be present in the repository.
 /node_modules/
 
