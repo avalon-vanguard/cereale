@@ -55,7 +55,7 @@
     "check:types": "node scripts/check-types.mjs",
     "check:docs-sync": "pnpm run build:docs && node scripts/check-docs-sync.mjs"
   },
-  "packageManager": "pnpm@12.22.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": ">=22.0.0"
   },
