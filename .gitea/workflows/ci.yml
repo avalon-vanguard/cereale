@@ -21,4 +21,5 @@ jobs:
     with:
       node-version: ${{ matrix.node }}
       coverage: true
-    secrets: inherit
+    secrets:
+      REGISTRY_READ_TOKEN: ${{ secrets.REGISTRY_READ_TOKEN }}

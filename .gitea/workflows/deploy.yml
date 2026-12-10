@@ -1,8 +1,8 @@
 # Builds the cereale image, pushes it to the Gitea registry and deploys it to Openship:
 # an internal service, no domain, which the projects.avalonvanguard.com gateway serves under /cereale/.
 # "cereale" service of the Openship "projects" project, next to the gateway: image.yml deploys only
-# this service. Secret: the organization's OPENSHIP_API_TOKEN, which covers "projects"; no
-# repository secret of the same name, it would shadow this one.
+# this service. Tokens (registry, Openship): read from Dopbase infra/prod by image.yml@v2, through the organization
+# secret DOPBASE_TOKEN.
 name: Deploy
 
 on:
@@ -16,4 +16,5 @@ jobs:
     with:
       openship-project: proj_a0A_iEcpcD2hSrn2
       openship-service: svc_Igg8bxQBVAx-ReBZ
-    secrets: inherit
+    secrets:
+      DOPBASE_TOKEN: ${{ secrets.DOPBASE_TOKEN }}
