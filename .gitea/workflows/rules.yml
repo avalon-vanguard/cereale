@@ -9,4 +9,4 @@ on:
 
 jobs:
   rules:
-    uses: avalon-vanguard/ci/.gitea/workflows/rules-check.yml@d1c1ce1e13ea0e562c7c111f5c81811a6a9e25f3
+    uses: avalon-vanguard/ci/.gitea/workflows/rules-check.yml@31a709e2ffd3e7d122b63907e568fbf1e9873aa4
