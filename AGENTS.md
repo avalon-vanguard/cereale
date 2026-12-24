@@ -6,7 +6,8 @@ Repo-specific facts (stack, commands, lessons) live in `CLAUDE.md`.
 
 ## Git flow
 
-- `develop` is the default branch (integration). `main` is production; merging into it deploys.
+- `develop` is the default branch (integration). `main` is production; merging into it
+  deploys in repos that have a deploy workflow.
 - Work on short-lived branches named `type/subject`, English kebab-case subject:
   `feat/sticky-bar`, `fix/openship-403`. Types are the commit types below.
 - Feature PRs target `develop` and are squash-merged. Until a repo has a `develop` branch, PRs
@@ -87,8 +88,8 @@ warns. Skip the hooks once with `LEFTHOOK=0 git push`; CI still blocks.
 - Test database rules in the database (pgTAP for Supabase/Postgres), with seed rows so that
   "0 rows visible" cannot pass by accident.
 - No skipped tests in CI; a test that cannot run there is deleted or fixed.
-- Line coverage >= 80 % per repo, enforced by CI. Coverage is a floor, not a goal: a test asserts
-  behaviour, never just executes lines.
+- Line coverage >= 80 % per repo, enforced by CI where the gate is on. Coverage is a floor,
+  not a goal: a test asserts behaviour, never just executes lines.
 
 ## Security
 
@@ -108,8 +109,8 @@ warns. Skip the hooks once with `LEFTHOOK=0 git push`; CI still blocks.
   lazy route, and nothing else imports them.
 - Bound queries (pagination or `limit`) and index them for their filters; no query inside a loop
   (N+1).
-- Lighthouse runs in CI on every web app and blocks under its thresholds (default 0.9 for
-  performance, accessibility and best-practices).
+- Lighthouse runs in CI on web apps that call `lighthouse.yml` and blocks under its
+  thresholds (default 0.9 for performance, accessibility and best-practices).
 
 ## Review & merge
 
@@ -137,9 +138,9 @@ warns. Skip the hooks once with `LEFTHOOK=0 git push`; CI still blocks.
 `AGENTS.md`, `.editorconfig` and `.gitattributes` (above the `# --- local (not synced) ---`
 line), `.gitea/pull_request_template.md`, `.gitea/workflows/rules.yml`,
 `.gitea/workflows/junie-review.yml`, `.gitea/workflows/claude-issues.yml`, `lefthook.yml`,
-`.agents/` (per-stack rules), `pnpm-workspace.yaml` (Node repos, above the same marker: the
-security pins in `overrides:`) and `ruff.toml` (Python repos) come from
+`.agents/` (per-stack rules, for stacks that have them), `pnpm-workspace.yaml` (Node repos,
+above the same marker: the security pins in `overrides:`) and `ruff.toml` (Python repos) come from
 `avalon-vanguard/ci`. Change them there, never in this repo. Repo-specific hooks go in
 `lefthook-local.yml`, which is committed here, contrary to lefthook's usual gitignore convention.
 
-Stack rules: see `.agents/`.
+Stack rules, for stacks that have them: see `.agents/`.
