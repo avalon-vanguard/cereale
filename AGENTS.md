@@ -119,7 +119,7 @@ warns. Skip the hooks once with `LEFTHOOK=0 git push`; CI still blocks.
 - These gates (`quality`, coverage, `lighthouse`) are switched on per repo in its alignment PR
   (see `avalon-vanguard/ci` `docs/rollout.md`); until then, run the same checks locally before
   pushing.
-- Every repo must have CI callers for `rules`, `quality`, Junie review and its stack check (node,
+- Every repo must have CI callers for `rules`, `quality`, the PR review and its stack check (node,
   python, dotnet, go; Angular, Supabase and `none` add nothing, and a `none` repo with something
   to execute names that workflow as `test_workflow` in `repos.json`). A repo can add on top, never
   narrow: each caller runs on every PR, with no `paths` or `branches` filter and no `if`, `needs`
@@ -129,15 +129,19 @@ warns. Skip the hooks once with `LEFTHOOK=0 git push`; CI still blocks.
   (`echo ok` passes) nor their `with:` inputs. A workflow Gitea refuses to run, or one disabled in
   the UI, is not seen: required status checks cover that. YAML written to confuse the reader is
   rejected or out of its reach.
-- The Junie review caller is required, but its verdict is advisory and must be answered: fix, or
-  reply why not.
+- The PR review caller (`junie-review.yml`) is required, but its verdict is advisory and must be answered:
+  fix, or reply why not. It reviews once, and only the PRs that touch a file at risk: no comment means that
+  the PR was not reviewed, not that it is fine.
 - A PR does one thing; refactors go in their own PR.
+- Answer a review in one PR comment that names each point: `J1 fixed in abc1234, J2 not fixed: reason`. A
+  Claude Code hook (`.claude/hooks/review-answers.mjs`) reminds Claude of the points left before it finishes.
 
 ## Synced files
 
 `AGENTS.md`, `.editorconfig` and `.gitattributes` (above the `# --- local (not synced) ---`
 line), `.gitea/pull_request_template.md`, `.gitea/workflows/rules.yml`,
 `.gitea/workflows/junie-review.yml`, `.gitea/workflows/claude-issues.yml`, `lefthook.yml`,
+`.claude/hooks/review-answers.mjs` and its hook in `.claude/settings.json` (the rest of that file is the repo's),
 `.agents/` (per-stack rules, for stacks that have them), `pnpm-workspace.yaml` (Node repos,
 above the same marker: the security pins in `overrides:`) and `ruff.toml` (Python repos) come from
 `avalon-vanguard/ci`. Change them there, never in this repo. Repo-specific hooks go in

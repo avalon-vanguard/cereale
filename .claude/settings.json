@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/hooks/review-answers.mjs\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
